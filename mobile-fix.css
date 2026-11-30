@@ -26,3 +26,5 @@ dialog{width:94vw;max-width:94vw;max-height:90dvh}dialog img{max-width:100%;max-
 }
 @media(min-width:600px) and (max-width:900px){.hero-media{max-width:560px;align-self:center}.hero-copy{max-width:650px}.entry-grid,.c .entry-grid,.d .entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.entry,.c .entry,.d .entry,.c .entry:last-child,.d .entry:first-child{display:block}.salon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.entry-copy{padding:9px}.entry-copy b{font-size:22px}.ribbon{letter-spacing:0;gap:6px}.hero-copy h1{font-size:34px}}
+
+/* Mobile layout revision 2 */
