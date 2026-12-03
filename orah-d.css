@@ -40,3 +40,45 @@ body.d{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
 .d .entry-copy{display:flex;flex-direction:column;justify-content:center;min-height:0}
 .d .entry-copy b{font-size:30px}
 }
+
+/* D final: padding must survive .section shorthand, also on the portfolio container. */
+.d .section.shell{padding-inline:6vw}
+.d .portfolio .section.shell{padding-inline:6vw}
+.d .intro,.d .feature,.d .service-head,.d .service-head>div{min-width:0}
+.d .look{display:block;width:100%;aspect-ratio:3/4}
+.d .look img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%}
+.d .entry img{aspect-ratio:3/4;object-fit:cover;object-position:50% 35%}
+.d .hero-media:not(.landscape) img{object-fit:contain;object-position:center}
+.d .bridal-text-only .feature{grid-template-columns:1fr}
+.d .service-head h3{overflow-wrap:normal}
+.d .service-head p{line-height:1.6}
+@media(min-width:901px){
+.d .looks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.d .looks:has(>.look:nth-child(3)):not(:has(>.look:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+.d .looks:has(>.look:nth-child(2)):not(:has(>.look:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.d .shell,.d .section.shell,.d .portfolio .section.shell{padding-left:max(24px,6vw,env(safe-area-inset-left));padding-right:max(24px,6vw,env(safe-area-inset-right))}
+.d .portfolio .section.shell{padding-top:46px;padding-bottom:48px}
+.d .hero-copy,.d .hero:has(.landscape) .hero-copy{padding:28px max(24px,6vw) 32px}
+.d .intro{margin-bottom:24px}
+.d .service{padding:30px 0}
+.d .service-head{margin-bottom:16px}
+.d .service-head h3{font-size:clamp(30px,8vw,44px);line-height:1.12}
+.d .service-head p,.d .intro p,.d .feature p{font-size:15px;line-height:1.65}
+.d .looks{gap:10px}
+.d .entry-copy{padding:16px}
+.d .entry-copy b{font-size:clamp(23px,6vw,30px);overflow-wrap:normal}
+.d .entry-copy span{font-size:11px;line-height:1.5}
+.d .contact h2{max-width:100%}
+.d .feature{grid-template-columns:minmax(0,1fr)}
+.d .foot{padding-inline:max(24px,6vw);padding-bottom:85px}
+.d .head{padding-inline:max(20px,5vw)}
+.d .mobile-nav{padding-inline:24px}
+.d .wa{max-width:calc(100vw - 28px);white-space:normal}
+}
+@media(max-width:359px){
+.d .shell,.d .section.shell,.d .portfolio .section.shell{padding-inline:18px}
+.d .entry-copy{padding:12px}
+.d .entry-copy b{font-size:21px}
+}
