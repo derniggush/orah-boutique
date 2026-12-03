@@ -24,6 +24,8 @@ else:
     s=s.replace('/campaign/look-2.webp','/version-b/assets/p5.webp').replace('/campaign/look-3.webp','/version-b/assets/p57.webp').replace('/campaign/look-1.webp','/version-b/assets/p73.webp')
     s=s.replace('KI-Kampagnenmotiv: Haarstyling in luxuriöser Salonatmosphäre','Bearbeiteter Haarlook').replace('<span class="hero-note">KI-Kampagnenmotiv</span>','<span class="hero-note">Bearbeitete Portfoliofotos</span>')
     s=s.replace('Kampagnenmotiv 1','Haarlook 1').replace('Kampagnenmotiv 2','Haarlook 2').replace('Kampagnenmotiv 3','Haarlook 3')
+if not (hero/"bridal.webp").is_file():
+    s=s.replace('/campaign/look-4.webp','/version-b/assets/n3.webp').replace('KI-Kampagnenmotiv: Brautstyling','Portfoliofoto: Brautstyling').replace('<div class="caption">KI-Kampagnenmotiv</div>','<div class="caption">Portfoliofoto</div>')
 s=s.replace(' Termin per WhatsApp</a><dialog>',' Termin vereinbaren</a><dialog>')
 s=s.replace('</head>','<link rel="stylesheet" href="/orah-d.css?v=3"></head>')
 p.write_text(s)
