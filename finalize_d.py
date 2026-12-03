@@ -1,6 +1,13 @@
 from pathlib import Path
-import re
+import re, zipfile
 dist=Path("dist")
+# Optional bundle contains previously reviewed background-edited photographs and campaign imagery.
+bundle=Path("ORAH_D_Final_Assets.zip")
+if bundle.is_file():
+    with zipfile.ZipFile(bundle) as z:
+        for member in z.infolist():
+            if re.fullmatch(r"orah-(lookbook|campaign)/[a-z0-9]+\.webp",member.filename):
+                z.extract(member,dist)
 p=dist/"version-d/index.html"
 s=p.read_text()
 # Absolute asset paths work on both root and the former D URL.
@@ -27,6 +34,32 @@ else:
 if not (hero/"bridal.webp").is_file():
     s=s.replace('/campaign/look-4.webp','/version-b/assets/n3.webp').replace('KI-Kampagnenmotiv: Brautstyling','Portfoliofoto: Brautstyling').replace('<div class="caption">KI-Kampagnenmotiv</div>','<div class="caption">Portfoliofoto</div>')
 s=s.replace(' Termin per WhatsApp</a><dialog>',' Termin vereinbaren</a><dialog>')
-s=s.replace('</head>','<link rel="stylesheet" href="/orah-d.css?v=3"></head>')
+s=s.replace('</head>','<link rel="stylesheet" href="/orah-d.css?v=4"></head>')
+
+# Only show visually checked neutral-background images. New matching retouches are
+# used as soon as the optional bundle exists. Never silently substitute unrelated models.
+clean={"p5","p66","p56","p57","p20","p13","p73","n7","n6","p34"}
+retouch=dist/"orah-lookbook"
+def clean_look(m):
+    markup=m.group(0)
+    match=re.search(r'src="/version-b/assets/([a-z0-9]+)\.webp"',markup)
+    if not match:
+        return ""
+    name=match.group(1)
+    if (retouch/(name+".webp")).is_file():
+        return markup.replace("/version-b/assets/"+name+".webp","/orah-lookbook/"+name+".webp")
+    return markup if name in clean else ""
+s=re.sub(r'<button\b[^>]*class="look"[^>]*>.*?</button>',clean_look,s,flags=re.S)
+s=re.sub(r'<details class="more">\s*<summary>[^<]*</summary>\s*<div class="looks">\s*</div>\s*</details>','',s,flags=re.S)
+# Remove studio-background bridal fallback unless its matching edited photograph is present.
+if (retouch/"n3.webp").is_file():
+    s=s.replace('/version-b/assets/n3.webp','/orah-lookbook/n3.webp')
+else:
+    s=re.sub(r'<img\b[^>]*src="/version-b/assets/n3\.webp"[^>]*>','',s)
+    s=s.replace('<section class="section"><div class="shell feature"><div><div class="eyebrow">For your special day','<section class="section bridal-text-only"><div class="shell feature"><div><div class="eyebrow">For your special day')
+s=s.replace('Bearbeitete Portfoliofotos · Studio-Visualisierung.','Ausgewählte Portfoliofotos · Hintergründe KI-bearbeitet.')
+# Keep campaign labels distinct from the customer lookbook.
+s=s.replace('Kampagnenmotive KI-generiert · Portfoliofotos bearbeitet','Portfoliofotos KI-bearbeitet · Kampagnenmotive KI-generiert')
+
 p.write_text(s)
 (dist/"index.html").write_text(s)
