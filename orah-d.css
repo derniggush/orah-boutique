@@ -1,0 +1,42 @@
+/* ÓRAH D — consistently sized photographic cards, preserve portrait height */
+body.d {min-width:0;overflow-wrap:break-word}
+.d .shell,.d .feature>*,.d .intro>*,.d .hero-copy,.d .entry-copy{min-width:0}
+.d .looks{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.d .entry-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.d .look,.d .entry{min-width:0;overflow:hidden;background:#e8dfd3}
+.d .look img,.d .entry img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top;background:#e8dfd3}
+.d .entry{display:flex;flex-direction:column;grid-column:auto}
+.d .entry-copy{flex:1;padding:20px;min-height:110px}
+.d .entry-copy b{font-size:clamp(24px,3vw,36px);line-height:1.12;display:block;margin:6px 0}
+.d .hero-media{aspect-ratio:4/5;max-height:none;min-height:0;background:#e8dfd3}
+.d .hero-media img{object-fit:cover;object-position:center top}
+.d .hero-media.landscape{aspect-ratio:16/9;align-self:center;background:#211e1b}
+.d .hero-media.landscape img{object-fit:contain;object-position:center}
+.d .hero:has(.landscape){min-height:0;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.d .hero:has(.landscape) .hero-copy{padding:clamp(24px,4vw,70px)}
+.d .wa{background:#f8f3eb;color:#322b25;border:1px solid #c8b9a6;border-radius:32px;left:auto;right:24px;bottom:24px;min-height:52px;padding:13px 22px;box-shadow:0 6px 24px #30282022}
+.d .wa:hover{background:#e8dfd3}
+.d .wa:focus-visible,.d .look:focus-visible{outline:2px solid #846d54;outline-offset:3px}
+.d dialog img{width:auto;height:auto;max-width:85vw;max-height:80dvh;object-fit:contain}
+@media(max-width:900px){
+.d .hero{display:flex;flex-direction:column;min-height:0}
+.d .hero-media{width:100%;aspect-ratio:4/5;max-width:none;max-height:none;flex:none}
+.d .hero-media.landscape{aspect-ratio:16/9}
+.d .hero-copy,.d .hero:has(.landscape) .hero-copy{width:100%;max-width:none;padding:26px 6vw}
+.d .hero-copy h1{font-size:clamp(36px,10vw,62px)}
+.d .looks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.d .entry-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.d .entry,.d .entry:first-child{display:flex;flex-direction:column;grid-column:auto;align-items:stretch}
+.d .entry-copy{min-height:100px;padding:12px}
+.d .entry-copy b{font-size:clamp(22px,5vw,32px)}
+.d .entry-copy span{font-size:10px}
+.d .wa{left:auto;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:32px;min-height:48px;padding:11px 16px;font-size:13px}
+body.d{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+.d .ribbon{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:599px){
+.d .entry-grid{grid-template-columns:minmax(0,1fr)}
+.d .entry,.d .entry:first-child{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);align-items:stretch}
+.d .entry-copy{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.d .entry-copy b{font-size:30px}
+}
